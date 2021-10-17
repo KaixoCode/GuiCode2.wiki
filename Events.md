@@ -51,12 +51,17 @@ virtual bool Forward(const Component&) const;
 ```
 
 Because of the way the event listener works, it means it is very easy to create custom events. But some standard events are given:
+
+MouseMove event is fired when the cursor is moved and no mouse button was held down.
 ```cpp
 struct MouseMove 
 {
     Vec2<float> pos; // Position of the cursor
 };
+```
 
+MouseDrag event is fired when the cursor is moved and any mouse button was held down.
+```cpp
 struct MouseDrag
 {
     Vec2<float> source; // Press position of the cursor
@@ -64,52 +69,94 @@ struct MouseDrag
     int buttons;        // All buttons that are held down (bits)
     int mod;            // Mods (shift/ctrl etc.)
 };
+```
 
+MousePress event is fired when any mouse button is pressed.
+```cpp
 struct MousePress
 {
     Vec2<float> pos; // Position of the cursor
     int button;      // Button that was clicked
     int mod;         // Mods (shift/ctrl etc.)
 };
+```
 
+MouseClick event is fired when the cursor was clicked and released in exactly the same location.
+```cpp
 struct MouseClick
 {
     Vec2<float> pos; // Position of the cursor
     int button;      // Button that was clicked
     int mod;         // Mods (shift/ctrl etc.)
 };
+```
 
+MouseWheel event is fired whenever the mouse wheel is used.
+```cpp
 struct MouseWheel
 {
     Vec2<float> pos; // Position of the cursor
     int amount;      // Scrolled amount
     int mod;         // Mods (shift/ctrl etc.)
 };
+```
 
+MouseRelease event is fired whenever any mouse button is released.
+```cpp
 struct MouseRelease
 {
     Vec2<float> pos; // Position of the cursor
     int button;      // Button that was released
     int mod;         // Mods (shift/ctrl etc.)
 };
+```
 
+KeyPress event is fired whenever any key is pressed down.
+```cpp
 struct KeyPress
 {
     int keycode; // Key code
     int mod;     // Mods (shift/ctrl etc.)
     bool repeat; // true when event was fired because key was held down.
 };
+```
 
+KeyType event is fired whenever a character was typed.
+```cpp
 struct KeyType
 {
     char key;   // Character typed
     int mod;    // Mods (shift/ctrl etc.)
     bool coded; // Is it a coded character?
 };
+```
 
+KeyRelease event is fired whenever a key was released.
+```cpp
+struct KeyRelease
+{
+    int keycode; // Key code
+    int mod;     // Mods (shift/ctrl etc.)
+}
+```
+
+MouseExit event is fired whenever the cursor leaves the component's, or parent component's `Hitbox`, or forced on unfocus.
+```cpp
 struct MouseExit {};
+```
+
+MouseEvent event is fired whenever the cursor enters the component's `Hitbox`.
+```cpp
 struct MouseEnter {};
+```
+
+Focus event is fired whenever a component gains focus, usually when it has been pressed on.
+```cpp
 struct Focus {};
+```
+
+Unfocus event is fired whenever a component loses focus.
+```cpp
 struct Unfocus {};
 ```
 
