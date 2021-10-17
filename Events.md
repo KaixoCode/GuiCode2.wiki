@@ -1,5 +1,3 @@
-# Events
-
 Each `Component` has an [`EventListener`](#EventListener), which manages incoming [`Event`](#Event)s and forwarding of those events to sub-components. An event listener also contains a [`StateHandler`](#StateHandler), which manages the state of the component using the incoming events. Event callbacks can be added to the event listener by using the `void operator+=()`. And state callbacks can be added to the state handler by calling the `StateHandler& State(const StateSettings&)` method, which also comes with some [`StateSettings`](#StateSettings).
 
 ## StateSettings
