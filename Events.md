@@ -1,6 +1,6 @@
 # Events
 
-Each `Component` has an [`EventListener`](#EventListener), which manages incoming [`Event`](#Event)s and forwarding of those events to sub-components. An event listener also contains a [`StateHandler`](#StateHandler), which manages the state of the component using the incoming events. Event callbacks can be added to the event listener by using the `operator+=()`. And state callbacks can be added to the state handler by calling the `StateHandler& State(const StateSettings&)` method, which also comes with some [`StateSettings`](#StateSettings).
+Each `Component` has an [`EventListener`](#EventListener), which manages incoming [`Event`](#Event)s and forwarding of those events to sub-components. An event listener also contains a [`StateHandler`](#StateHandler), which manages the state of the component using the incoming events. Event callbacks can be added to the event listener by using the `void operator+=()`. And state callbacks can be added to the state handler by calling the `StateHandler& State(const StateSettings&)` method, which also comes with some [`StateSettings`](#StateSettings).
 
 ## StateSettings
 ```cpp
@@ -19,7 +19,7 @@ An event listener manages incoming events, by calling the registered event callb
 ```cpp
 EventListener::operator+=(auto lambda)
 ```
-An event callback can be registered using the `+=` operator, a callback must be a lambda with no return and a single argument, which should be a const reference to a derived class from [`Event`](#Event).
+An event callback can be registered using the `+=` operator, a callback must be a lambda with no return and a single argument, which should be a const reference to a derived class from [`Event`](#Event). Whenever an event is properly handled, you can call the `void Event::Handle()` method to signal to any subsequent callbacks that the event has been handled. This will not **stop** further callbacks from being called, however. You can check if an event has been handled by calling `bool Event::Handled()`.
 An example on how to register a callback for a `MousePress` event.
 ```cpp
 listener += [](const MousePress& e) {
@@ -44,7 +44,7 @@ _stateHandler += [](const MouseRelease& e, Component& c, int) -> int { return 0;
 ```
 
 ## Event
-The event base class can be extended to make custom events. The constructor expects a bool, which determines whether the event will be forwarded to the sub-components before or after the state handler. It also contains a pure virtual Forward method that must be overriden, which determines whether this event should be forwarded to the given component.
+The event base class can be extended to make custom events. The constructor expects a bool, which determines whether the event will be forwarded to the sub-components before or after the state handler. It also contains a pure virtual Forward method that must be overridden, which determines whether this event should be forwarded to the given component.
 ```cpp
 Event(bool beforeStateHandler);
 virtual bool Forward(const Component&) const;
