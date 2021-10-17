@@ -159,4 +159,4 @@ struct Unfocus {};
 ```
 
 # Key
-There is a special `Key` class that helps with key combinations and contains an enum with some key code like `Backspace`, `Tab` etc. You can construct a key combo like this `Key combo = Mods::Control | 'A';`. The key class also contains an efficient `const std::string& ToString()` method, which will return a reference to a string that is only constructed on the first call, and cached after. There are also some equality operator between various events related to keys and the key class, so you can easily check if a `KeyPress` is a key combination. 
+There is a special `Key` class that helps with key combinations and contains an enum with some key code like `Backspace`, `Tab` etc. You can construct a key combo like this `Key combo = Mods::Control | 'A';`. The key class also contains an efficient `const std::string& ToString()` method, which will return a reference to a string that is only constructed on the first call, and cached after. There are also some equality operators between various events related to keys and the key class, so you can easily check if a `KeyPress` is a certain key combination. 
