@@ -36,7 +36,7 @@ The final int parameter will be set to the available amount of slots for this st
 An example of how to register a state handler for pressed:
 ```cpp
 auto& _stateHandler = listener.State({.state = Pressed, .limit = 1 });
-_stateHandler += [](const MousePress& e, Component& c, int l) -> int { if (l && c.Hitbox(e.pos)) return 1; };
+_stateHandler += [](const MousePress& e, Component& c, int l) -> int { return l > 0 && c.Hitbox(e.pos); };
 _stateHandler += [](const MouseRelease& e, Component& c, int) -> int { return 0; };
 ```
 
