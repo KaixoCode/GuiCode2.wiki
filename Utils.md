@@ -3,8 +3,8 @@ Some utilities.
 # Clipboard
 Simple clipboard implementation:
 ```cpp
-Clipboard::Get().Copy("Some string to put into the clipboard");
-std::string value = Clipboard::Get().Paste();
+Clipboard::Copy("Some string to put into the clipboard");
+std::string value = Clipboard::Paste();
 ```
 
 # Color
