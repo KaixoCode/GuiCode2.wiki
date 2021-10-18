@@ -17,7 +17,7 @@ An event listener manages incoming events, by calling the registered event callb
 ```cpp
 EventListener::operator+=(auto lambda)
 ```
-An event callback can be registered using the `+=` operator, a callback must be a lambda with no return and a single argument, which should be a const reference to a derived class from [`Event`](#Event). Whenever an event is properly handled, you can call the `void Event::Handle()` method to signal to any subsequent callbacks that the event has been handled. This will **not** stop further callbacks from being called, however. You can check if an event has been handled by calling `bool Event::Handled()`.
+An event callback can be registered using the `+=` operator, a callback must be a lambda with no return and a single argument, which should be a const reference to a class derived from [`Event`](#Event). Whenever an event is properly handled, you can call the `void Event::Handle()` method to signal to any subsequent callbacks that the event has been handled. This will **not** stop further callbacks from being called, however. You can check if an event has been handled by calling `bool Event::Handled()`.
 ```cpp
 listener += [](const MousePress& e) {
     // handle event here
